@@ -40,7 +40,7 @@ Those arguments may be :
 
 A variable is described by a name with capital letters, digits or an underscore. It has to begin with a capital letter. For example : X, Y23, ThisIsAVariable, THIS_IS_TOO
 
-Generally a variable has a value depending on what is true and what is false at the current frame.
+Generally a variable has a value depending on what is true and what is false at the current frame. See Properties and Events.
 
 ### Lists, LinkedList, Set
 
@@ -96,5 +96,31 @@ Then a property or an event contains a list of arguments, surrounded by two pare
 
 Stored somewhere, what can be called the truth database contains the list of true properties and events. A property or an event that is not in the truth database is false, an conversely.
 
-At then end of each frame, each event is deleted from the database.
+At then end of each frame, each event is deleted from the database. On the contrary, a property is true until it is removed from the database.
 
+### Simple example : read the database
+
+For example, assuming the database contains the level of a heroes (check the consequences grammar to know how to store and delete a property from the database). Let say that the property is named 'Level' and that the arguments is the number of the level.
+
+If the level is 2, then pLevel(2) is true and pLevel(1) is false.
+
+### Harder example : using variables
+
+Assuming now you want to use the level number and check if it is less or equal to 3, you could use the following expression :
+pLevel(1) or pLevel(2) or pLevel(3)
+
+This is acceptable, but what if you want to check if the level is less than 50? You should use a variable as following
+
+pLevel(X) and X <= 50
+ 
+- The system check if at least one property in the database is named "Level"
+- the system check if, among the "Level" properties, at least one contains one argument.
+- for each of those arguments, X is unified with that argument (it has the same value) and X <= 50 is tested.
+- if X is an integer and less than 50 for at least one of its values, the expression is true.
+
+**A variable can be used in an arithmetical expression if and only if it was previously unified with an argument of a property or an event.**
+
+If the database stores, for each city in the world, the GPS coordinates as in the following example : 
+pCoord('Paris',48,2). You want to check if there is at least one city for which the latitude equals the longitude divided by 2.
+
+pCoord(C,Lat,2*Lat) returns true if such a city exists. C is unified with the name of that city and Lat is unified with the latitude.
