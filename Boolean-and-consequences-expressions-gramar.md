@@ -123,4 +123,12 @@ pLevel(X) and X <= 50
 If the database stores, for each city in the world, the GPS coordinates as in the following example : 
 pCoord('Paris',48,2). You want to check if there is at least one city for which the latitude equals the longitude divided by 2.
 
-pCoord(C,Lat,2*Lat) returns true if such a city exists. C is unified with the name of that city and Lat is unified with the latitude.
+pCoord(C,Lat,2*Lat) returns true if such a city exists. C is unified with the name of that city and Lat is unified with the latitude. 
+
+**If multiple values can be unified with a variable, then the first value that was found is used**.
+
+For example, if pAge('Bob', 23) and pAge('Lily', 67) are in the database, then 
+"pAge(X,Y)" is true and X and Y are respectively unified with 'Bob' and 23.
+"pAge(X,Y) and Y < 24" is true and X and Y are respectively unified with 'Bob' and 23.
+"pAge(X,Y) and Y > 50" is true and X and Y are respectively unified with 'Lily' and 67.
+"pAge(X,Y) and Y < 10" is false.
