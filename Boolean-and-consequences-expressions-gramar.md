@@ -20,9 +20,9 @@ In the expressions, you can use "true" and "false" directly. Obviously :
 You can also use classic boolean operators : and, or, not.
 
 If E1 and E2 are two boolean expressions, then:
-- E1 and E2 is true if and only if E1 and E2 are true
-- E1 or E2 is true if and only if E1 or E2 is true
-- not E1 is true if and only if E1 is false
+- `E1 and E2` is true if and only if E1 and E2 are true
+- `E1 or E2` is true if and only if E1 or E2 is true
+- `not E1` is true if and only if E1 is false
 
 ## Arguments (Arithmetical expressions)
 
