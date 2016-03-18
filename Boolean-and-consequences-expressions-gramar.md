@@ -4,7 +4,7 @@ This is how you should write the boolean and consequences expressions in each ar
 
 The boolean expression of the arc is read and interpreted by the tokens in the input node at the current frame. The true-false value of the expression depends on what is true and what is false at the current frame. The "what" is called a property or an event (see the corresponding sections).
 
-For example, if we know that I like pizza and you do not, then we have one properties, pLikePizza, telling us who likes pizza. The following expressions should be interpreted this way :  
+For example, if we know that I like pizza and you do not, then we have one property, pLikePizza, telling us who likes pizza. The following expressions should be interpreted this way :  
 - "pLikePizza('me')" should be true
 - "pLikePizza('me') and pLikePizza('you')" should be false
 - "pLikePizza('me') or pLikePizza('you')" should be true
@@ -13,8 +13,8 @@ Warning : note that the keywords have no capital letter.
 
 ## true-false
 In the expressions, you can use "true" and "false" directly. Obviously :
-- "true" is interpreted as true
-- "false" is interpreted as false
+- `true` is interpreted as true
+- `false` is interpreted as false
 
 ## Boolean operators
 You can also use classic boolean operators : and, or, not.
