@@ -31,66 +31,44 @@ Some operators uses arguments. Those arguments may be constants, variables or ma
 ### Constants arguments 
 
 Those arguments may be :
- - positive integers ; 0, 1, 49
- - positive floats : 0.1, 12.34
- - strings surounded by two simple quotes ; 'something' (containing anything but a single quote, no escaping is currently possible)
- - mathematical constants : 'pi' or 'e'
+ - positive integers ; `0`, `1`, `49`
+ - positive floats : `0.1`, `12.34`
+ - strings surounded by two simple quotes ; `'something'` (containing anything but a single quote, no escaping is currently possible)
+ - mathematical constants : `pi` or `e`
 
 ### Variables
 
-A variable is described by a name with capital letters, digits or an underscore. It has to begin with a capital letter. For example : X, Y23, ThisIsAVariable, THIS_IS_TOO
+A variable is described by a name with capital letters, digits or an underscore. It has to begin with a capital letter. For example : `X`, `Y23`, `ThisIsAVariable`, `THIS_IS_TOO`
 
 Generally a variable has a value depending on what is true and what is false at the current frame. See Properties and Events.
-
-### Lists, LinkedList, Set
-
-A list is a list of arguments separated by ',' and surround by '[' and ']'
-[12,XYZ, 'abc', pi]
-
-A linkedlist is a list starting with ll : ll[3, E23]
-
-A set is a list starting with set : set[EPAO, MANY, 3]
-
-(A list, a linkedlist or a set is itself an argument, and then can contain a list, a linkedlist of a set).
 
 ### Mathematical operators
 
 Depending on the argument, you can use the following operators :
-- addition : A1 + A2
-- substraction : A1 - A2 or -A1
-- multiply : A1 * A2
-- divide : A1 / A2
-- divide integer : A1 // A2
-- modulo : A1 % A2
-- power : A1 ** A2
-- mathematical functions : cos(A1), sin(A1), ceil(A1), ...
-
-### Lists operators 
-
-- insert : L1<<A1 is a list containing all elements of L1 and A1 at final position
-- insert at : L1<A1<A2 is a list containg all elements of L1 and A2 at position descrbed by A1, which should be an integer or a variable or a mathematical expression which value is an integer.
-- remove : L1 >>> A1 is a list containg all elements of L1 except those equals to A1
-- remove one : L1 >> A1 is  a list containing all elements of L1 except the first equals to A1
-- remove at : L1 >A1> is a list containgin all elements of L1 except the one at position described by A1
-- get : L1[A1] is the argument of list L1 at position described by A1
-- sublist : L1[A1:A2] is the sublist of L1 between positionsdescribed by A1 and A2. As in python, you can put nothing as A1 or A2 to get all elements from 0 to A2, or from A1 to the end.
-
+- addition : `A1 + A2`
+- substraction : `A1 - A2` or `-A1`
+- multiply : `A1 * A2`
+- divide : `A1 / A2`
+- divide integer : `A1 // A2`
+- modulo : `A1 % A2`
+- power : `A1 ** A2`
+- mathematical functions : `cos(A1)`, `sin(A1)`, `ceil(A1)`, ...
 
 ### Parenthesis
 
 You can surround any argument by two parenthesis to evaluate this argument before others, overriding the operator priority.
 For example :
-(A1 + A2) * A3 is equivalent as A1 * A3 + A2 * A3
+`(A1 + A2) * A3` is equivalent as `A1 * A3 + A2 * A3`
 
 ## Comparison operators
 
 If A1 and A2 are two arithmethical expressions (possibly strings expressions) then one can use the following operators :
-- A1 >= A2
-- A1 > A2
-- A1 <= A2
-- A1 < A2
-- A1 == A2
-- A1 != A2 (test if A1 and A2 are not equals, equivalent to not(A1 == A2))
+- `A1 >= A2`
+- `A1 > A2`
+- `A1 <= A2`
+- `A1 < A2`
+- `A1 == A2`
+- `A1 != A2` (test if A1 and A2 are not equals, equivalent to `not(A1 == A2)`)
 
 ## Properties, events
 
