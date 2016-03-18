@@ -76,13 +76,13 @@ If A1 and A2 are two arithmethical expressions (possibly strings expressions) th
 
 A property or an event is described by a name, and one, two or more arguments. Usually, a property remains true during many frames whereas an event is true only during one frame.
 
-To distinguish the properties and the events, a property name starts with 'p' and an event name starts with 'e'. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example "pIsTall", "pIsGreaterThan", "eMouse2Click", ... 
+To distinguish the properties and the events, a property name starts with 'p' and an event name starts with 'e'. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `pIsTall`, `pIsGreaterThan`, `eMouse2Click`, ... 
 
 Then a property or an event contains a list of arguments, surrounded by two parenthesis.
 
 ### When does a property or an event is true?
 
-Stored somewhere, what can be called the truth database contains the list of true properties and events. A property or an event that is not in the truth database is false, an conversely.
+What can be called the truth database contains the list of true properties and events and is stored somewhere (which is not really important). A property or an event that is not in the truth database is false, an conversely.
 
 At then end of each frame, each event is deleted from the database. On the contrary, a property is true until it is removed from the database.
 
@@ -90,31 +90,33 @@ At then end of each frame, each event is deleted from the database. On the contr
 
 For example, assuming the database contains the level of a heroes (check the consequences grammar to know how to store and delete a property from the database). Let say that the property is named 'Level' and that the arguments is the number of the level.
 
-If the level is 2, then pLevel(2) is true and pLevel(1) is false.
+If the level is 2, then `pLevel(2)` is true and `pLevel(1)` is false.
 
 ### Harder example : using variables
 
 Assuming now you want to use the level number and check if it is less or equal to 3, you could use the following expression :
-pLevel(1) or pLevel(2) or pLevel(3)
+`pLevel(1) or pLevel(2) or pLevel(3)`
 
 This is acceptable, but what if you want to check if the level is less than 50? You should use a variable as following
 
-pLevel(X) and X <= 50
+`pLevel(X) and X <= 50`
  
 - The system check if at least one property in the database is named "Level"
 - the system check if, among the "Level" properties, at least one contains one argument.
-- for each of those arguments, X is unified with that argument (it has the same value) and X <= 50 is tested.
+- for each of those arguments, X is unified with that argument (it has the same value) and `X <= 50` is tested.
 - if X is an integer and less than 50 for at least one of its values, the expression is true.
 
 **A variable can be used in an arithmetical expression if and only if it was previously unified with an argument of a property or an event.**
 
 If the database stores, for each city in the world, the GPS coordinates as in the following example : 
-pCoord('Paris',48,2). You want to check if there is at least one city for which the latitude equals the longitude divided by 2.
+`pCoord('Paris',48,2)`. You want to check if there is at least one city for which the latitude equals the longitude divided by 2.
 
-pCoord(C,Lat,2*Lat) returns true if such a city exists. C is unified with the name of that city and Lat is unified with the latitude. 
+`pCoord(C,Lat,2*Lat)` returns true if such a city exists. C is unified with the name of that city and Lat is unified with the latitude. 
 
 You **cannot** use an arithmetical expression containing a variable if that variable is not unified : 
-pCoord(C,Long/2,Long) is not a valid expression.
+`pCoord(C,Long/2,Long)` is not a valid expression.
+
+It would also be possible to use the following expression : `pCoord(C,Lat,Long) and Long == 2 * Lat`.
 
 
 **If multiple values can be unified with a variable, then the first value that was found is used**.
