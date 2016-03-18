@@ -119,26 +119,26 @@ You **cannot** use an arithmetical expression containing a variable if that vari
 It would also be possible to use the following expression : `pCoord(C,Lat,Long) and Long == 2 * Lat`.
 
 
-**If multiple values can be unified with a variable, then the first value that was found is used**.
+**Note that multiple values can be unified with a variable. ** When such an expression is evaluated, the list of every possible evaluations is returned.
 
 For example, if pAge('Bob', 23) and pAge('Lily', 67) are in the database, then 
-- "pAge(X,Y)" is true and X and Y are respectively unified with 'Bob' and 23.
-- "pAge(X,Y) and Y < 24" is true and X and Y are respectively unified with 'Bob' and 23.
-- "pAge(X,Y) and Y > 50" is true and X and Y are respectively unified with 'Lily' and 67.
-- "pAge(X,Y) and Y < 10" is false.
+- `pAge(X,Y)` is true and X and Y are firstly respectively unified with 'Bob' and 23 ans secondly with 'Lily' and 67.
+- `pAge(X,Y) and Y < 24` is true and X and Y are respectively unified with 'Bob' and 23.
+- `pAge(X,Y) and Y > 50` is true and X and Y are respectively unified with 'Lily' and 67.
+- `pAge(X,Y) and Y < 10` is false.
 
-** The unnamed argument
+** The unnamed argument**
 
-Finally, assuming you are interested in the latitude of Paris but not its longitude, then you can use the unnamed argument "_" which means 'whatever is this value, the property is true' :
-- pCoords('Paris',L,_) is true if a property called Coords containing 3 arguments and which the first argument is Paris exists. L is unified with the second argument.
+Finally, assuming you are interested in the latitude of Paris but not its longitude, then you can use the unnamed argument `_` which means 'whatever is this value, the property is true' :
+- `pCoords('Paris',L,_)` is true if a property called Coords containing 3 arguments and which the first argument is Paris exists. L is unified with the second argument.
 
-## The is operator : manually unify a variable
+## The `is` operator : manually unify a variable
 
 If you need/want to unify a variable, you can do it manually with the is operator :
-- X is 23
-- pLevel(Y) and Y is X + 1
-- Z is 'Bob'+1
+- `X is 23`
+- `pLevel(X) and Y is X + 1`
+- `Z is 'Bob'+1`
 
-** Do not use =**
+** Do not use = to unify a variable with a value**
 
 ## The randomExpression : unify a variable with a random float or a random positive integer
