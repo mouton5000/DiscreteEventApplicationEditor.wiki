@@ -101,7 +101,7 @@ For example, if the hero named Kolji is level 2 and the hero name Nima is level 
 Note that if an argument is missing , the expression is false :
 - `pHero('Kolji')` is false.
 
-** It is possible that a propery appears twice in the database with different number of arguments. **
+**It is possible that a propery appears twice in the database with different number of arguments.**
 
 ### Check if a property with keyword arguments is true
 
@@ -143,7 +143,7 @@ You **cannot** use an arithmetical expression containing a variable if that vari
 It would also be possible to use the following expression : `pCoord(C,Lat,Long) and Long == 2 * Lat`.
 
 
-**Note that multiple values can be unified with a variable. ** When such an expression is evaluated, the list of every possible evaluations is returned.
+**Note that multiple values can be unified with a variable.** When such an expression is evaluated, the list of every possible evaluations is returned.
 
 For example, if pAge('Bob', 23) and pAge('Lily', 67) are in the database, then 
 - `pAge(X,Y)` is true and X and Y are firstly respectively unified with 'Bob' and 23 ans secondly with 'Lily' and 67.
@@ -151,7 +151,7 @@ For example, if pAge('Bob', 23) and pAge('Lily', 67) are in the database, then
 - `pAge(X,Y) and Y > 50` is true and X and Y are respectively unified with 'Lily' and 67.
 - `pAge(X,Y) and Y < 10` is false.
 
-** The unnamed argument**
+**The unnamed argument**
 
 Finally, assuming you are interested in the latitude of Paris but not its longitude, then you can use the unnamed argument `_` which means 'whatever is this value, the property is true' :
 - `pCoords('Paris',L,_)` is true if a property called Coords containing 3 arguments and which the first argument is Paris exists. L is unified with the second argument.
