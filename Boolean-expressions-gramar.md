@@ -98,11 +98,10 @@ For example, if the hero named Kolji is level 2 and the hero name Nima is level 
 - `pHero('Kolji', 2) and pHero('Nima', 5)` is true.
 - `pHero('Kolji', 'Nima')ˋ is false.
 
-Note that if an argument is missing, the property is false :
+Note that if an argument is missing , the expression is false :
 - `pHero('Kolji')ˋ is false.
 
-
-
+** It is possible that a propery appears twice in the database with different number of arguments. **
 
 ### Check if a property with keyword arguments is true
 
@@ -110,10 +109,16 @@ For example, assuming the database contains the statistics of a hero. Let say th
 
 If the hero is named Kolji and if its 4 statistics are respectively 10, 4, 8 and 3 then:
 -ˋpStat('Kolji', 'ATK'=10, 'DEF'=4, 'AGI'=8, 'LCK'=3)ˋ is true
+-ˋpStat('Kolji', 10, 4, 8, 3)ˋ is false
+
+Note that a keyword argument can be missing, contrary to the other arguments:
+-ˋpStat('Kolji', 'AGI'=8, 'LCK'=3)ˋ is true
+-ˋpStat('Kolji')ˋ is true
+-ˋpStat('AGI'=8, 'LCK'=3)ˋ is false
 
 ### Harder example : using variables
 
-Assuming now you want to use the level number and check if it is less or equal to 3, you could use the following expression :
+Assuming now you have a property 'Level' storing the level of the main character. You want to check if it is less or equal to 3, you could use the following expression :
 `pLevel(1) or pLevel(2) or pLevel(3)`
 
 This is acceptable, but what if you want to check if the level is less than 50? You should use a variable as following
