@@ -96,10 +96,10 @@ For example, if the hero named Kolji is level 2 and the hero name Nima is level 
 - `pHero('Kolji', 2)` is true
 - `pHero('Kolji', 5)` is false.
 - `pHero('Kolji', 2) and pHero('Nima', 5)` is true.
-- `pHero('Kolji', 'Nima')ˋ is false.
+- `pHero('Kolji', 'Nima')` is false.
 
 Note that if an argument is missing , the expression is false :
-- `pHero('Kolji')ˋ is false.
+- `pHero('Kolji')` is false.
 
 ** It is possible that a propery appears twice in the database with different number of arguments. **
 
@@ -108,13 +108,13 @@ Note that if an argument is missing , the expression is false :
 For example, assuming the database contains the statistics of a hero. Let say that the property is named 'Stat' and that it contains one argument, the name of the hero, and 4 keyword arguments, the attack with keyword 'ATK', the defense with keyword 'DEF', the agility with keyword 'AGI' and the luck with keyword 'LCK'.
 
 If the hero is named Kolji and if its 4 statistics are respectively 10, 4, 8 and 3 then:
--ˋpStat('Kolji', 'ATK'=10, 'DEF'=4, 'AGI'=8, 'LCK'=3)ˋ is true
--ˋpStat('Kolji', 10, 4, 8, 3)ˋ is false
+- `pStat('Kolji', 'ATK'=10, 'DEF'=4, 'AGI'=8, 'LCK'=3)` is true
+- `pStat('Kolji', 10, 4, 8, 3)` is false
 
 Note that a keyword argument can be missing, contrary to the other arguments:
--ˋpStat('Kolji', 'AGI'=8, 'LCK'=3)ˋ is true
--ˋpStat('Kolji')ˋ is true
--ˋpStat('AGI'=8, 'LCK'=3)ˋ is false
+-`pStat('Kolji', 'AGI'=8, 'LCK'=3)` is true
+-`pStat('Kolji')` is true
+-`pStat('AGI'=8, 'LCK'=3)` is false
 
 ### Harder example : using variables
 
@@ -168,10 +168,10 @@ The ˋisˋ operator erases the previous unification of a variable if it exists.
 
 ** Do not use = to unify a variable with a value**
 
-## The ˋdelˋ operator : ununify a variable
+## The `del` operator : ununify a variable
 
-The ˋdelˋ operator lets you undo the unification of a variable. This variable can then be unified with an other value. For instance, if ˋpTomatoes(3)ˋ and ˋpPotatoes(4)ˋ are true, then
-- ˋpTomatoes(X) and pPotatoes(X)ˋ is false
-- ˋpTomatoes(X) and del X and pPotatoes(X)ˋ is true and X is unified with 4.
+The `del` operator lets you undo the unification of a variable. This variable can then be unified with an other value. For instance, if `pTomatoes(3)` and `pPotatoes(4)` are true, then
+- `pTomatoes(X) and pPotatoes(X)` is false
+- `pTomatoes(X) and del X and pPotatoes(X)` is true and X is unified with 4.
 
 ## The randomExpression : unify a variable with a random float or a random positive integer
