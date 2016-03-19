@@ -1,4 +1,4 @@
-This is how you should write the boolean and consequences expressions in each arc of the graph.
+This is how you should write the boolean expressions in each arc of the graph.
 
 # Boolean expressions
 
@@ -134,11 +134,17 @@ Finally, assuming you are interested in the latitude of Paris but not its longit
 
 ## The `is` operator : manually unify a variable
 
-If you need/want to unify a variable, you can do it manually with the is operator :
+If you need/want to unify a variable, you can do it manually with the ˋisˋ operator :
 - `X is 23`
 - `pLevel(X) and Y is X + 1`
 - `Z is 'Bob'+1`
 
 ** Do not use = to unify a variable with a value**
+
+## The ˋdelˋ operator : ununify a variable
+
+The ˋdelˋ operator lets you undo the unification of a variable. This variable can then be unified with an other value. For instance, if ˋpTomatoes(3)ˋ and ˋpPotatoes(4)ˋ are true, then
+- ˋpTomatoes(X) and pPotatoes(X)ˋ is false
+- ˋpTomatoes(X) and del X and pPotatoes(X)ˋ is true and X is unified with 4.
 
 ## The randomExpression : unify a variable with a random float or a random positive integer
