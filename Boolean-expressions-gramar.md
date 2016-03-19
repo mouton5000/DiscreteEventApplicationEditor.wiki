@@ -112,9 +112,9 @@ If the hero is named Kolji and if its 4 statistics are respectively 10, 4, 8 and
 - `pStat('Kolji', 10, 4, 8, 3)` is false
 
 Note that a keyword argument can be missing, contrary to the other arguments:
--`pStat('Kolji', 'AGI'=8, 'LCK'=3)` is true
--`pStat('Kolji')` is true
--`pStat('AGI'=8, 'LCK'=3)` is false
+- `pStat('Kolji', 'AGI'=8, 'LCK'=3)` is true
+- `pStat('Kolji')` is true
+- `pStat('AGI'=8, 'LCK'=3)` is false
 
 ### Harder example : using variables
 
