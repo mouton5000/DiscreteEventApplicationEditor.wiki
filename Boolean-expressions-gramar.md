@@ -78,7 +78,7 @@ A property or an event is described by a name, and one, two or more arguments. U
 
 To distinguish the properties and the events, a property name starts with 'p' and an event name starts with 'e'. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `pIsTall`, `pIsGreaterThan`, `eMouse2Click`, ... 
 
-Then a property or an event contains a list of arguments, surrounded by two parenthesis.
+Then a property or an event contains a list of arguments and keyword arguments, surrounded by two parenthesis.
 
 ### When does a property or an event is true?
 
@@ -86,11 +86,30 @@ What can be called the truth database contains the list of true properties and e
 
 At then end of each frame, each event is deleted from the database. On the contrary, a property is true until it is removed from the database.
 
-### Simple example : read the database
+### Check if a property with arguments is true
 
-For example, assuming the database contains the level of a heroes (check the consequences grammar to know how to store and delete a property from the database). Let say that the property is named 'Level' and that the arguments is the number of the level.
 
-If the level is 2, then `pLevel(2)` is true and `pLevel(1)` is false.
+
+For example, assuming the database contains a property storing the name and the level of a hero (check the consequences grammar to know how to store and delete a property from the database). Let say that the property is named 'Hero' and that the two arguments are successively the name and the the number of the level of the hero.
+
+For example, if the hero named Kolji is level 2 and the hero name Nima is level 5 then  
+- `pHero('Kolji', 2)` is true
+- `pHero('Kolji', 5)` is false.
+- `pHero('Kolji', 2) and pHero('Nima', 5)` is true.
+- `pHero('Kolji', 'Nima')ˋ is false.
+
+Note that if an argument is missing, the property is false :
+- `pHero('Kolji')ˋ is false.
+
+
+
+
+### Check if a property with keyword arguments is true
+
+For example, assuming the database contains the statistics of a hero. Let say that the property is named 'Stat' and that it contains one argument, the name of the hero, and 4 keyword arguments, the attack with keyword 'ATK', the defense with keyword 'DEF', the agility with keyword 'AGI' and the luck with keyword 'LCK'.
+
+If the hero is named Kolji and if its 4 statistics are respectively 10, 4, 8 and 3 then:
+-ˋpStat('Kolji', 'ATK'=10, 'DEF'=4, 'AGI'=8, 'LCK'=3)ˋ is true
 
 ### Harder example : using variables
 
@@ -138,6 +157,9 @@ If you need/want to unify a variable, you can do it manually with the ˋisˋ ope
 - `X is 23`
 - `pLevel(X) and Y is X + 1`
 - `Z is 'Bob'+1`
+
+The ˋisˋ operator erases the previous unification of a variable if it exists. 
+- ˋX is 2 and X is 3ˋ is true and X is unified with 3.
 
 ** Do not use = to unify a variable with a value**
 
