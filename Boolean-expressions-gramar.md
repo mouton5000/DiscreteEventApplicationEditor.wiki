@@ -222,19 +222,34 @@ You can use the `timer` operator to wait during some frames before the expressio
 
 Some operators, `anyEval`, `randomEval`, `uniqueEval`, `minEval`, `maxEval`, take an expression as an argument and modify the evaluation returned by the interpretation of that expression.
 
+For example, in a pokemon like game, when two bad guys see the hero, only one of them attacks (the second one attacks after the first battle ends). Lets say that a property named BadGuy with three arguments, the ID of the ennemy and its coordinates, is true if the bad guy with that ID located at those coordinates sees the hero, and that pBadGuy(1,10, 10), pBadGuy(2,20, 20) and pBadGuy(3,20, 5) are true: 
+-  `pBadGuy(_, X, Y)` returns true and three evaluations are returned : (X = 10, Y = 10), (X = 20, Y = 20) and (X = 20, Y = 5).
 
-### The anyEvaluation 
+We use this example for each of the operators.
+
+### The any Evaluation 
 
 The `anyEval` operator is useful when you need only one evaluation, any evaluation. 
 
-If E is a boolean expression and A is an arithmetic expression 
+If E is a boolean expression then
 - anyEval(E) is true if E is true and the first evaluation returned by E is returned.
 
-For example, in a pokemon like game, when two bad guys see the hero, only one of them attacks (the second one attacks after the first battle is finished). 
+For example 
+-  `anyEval(pBadGuy(_, X, Y))` returns true and one evaluation is returned : (X = 10, Y = 10).
 
+
+### The random Evaluation 
+
+If E is a boolean expression then
 - randomEval(E) is true if E is true and a random evaluation returned by E is returned.
 
-Sometimes, the same evaluation is returned twice. For example, if the properties pChildOf('Alice', 'Sandy') and pChildOf('Alice', 'Matt') are true, then
+For example 
+-  `randomEval(pBadGuy(_, X, Y))` returns true and one of those evaluations is choosen and returned with probability 1/3 : (X = 10, Y = 10), (X = 20, Y = 20) or (X = 20, Y = 5).
+
+
+
+### The unique Evaluation 
+
 -
 - uniqueEval(E) is true if E is true and the list of evaluations returned by E without dupplicate is returned.
 - minEval[A](E) is true if E is true and the first evaluation returned by E minimizing the value of A is returned.
