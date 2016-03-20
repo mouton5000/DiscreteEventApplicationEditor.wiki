@@ -29,8 +29,8 @@ You can also use classic boolean operators : `and`, `or`, `not`.
 If E1 and E2 are two boolean expressions, then:
 - `E1 or E2` is true if and only if E1 or E2 is true and the union of the evaluations returned by E1 and E2 is returned.
 - `E1 and E2` is true if and only if 
--- E1 is true
--- for each evaluation EVAL returned by E1, E2 is true. The returned evaluation is, for each evaluation returned by E2, the union of that evaluation and the evaluation returned by E1.
+- - E1 is true
+- - for each evaluation EVAL returned by E1, E2 is true. The returned evaluation is, for each evaluation returned by E2, the union of that evaluation and the evaluation returned by E1.
 - `not E1` is true if and only if E1 is false, and an empty evaluation is returned.
 
 ## Arguments (Arithmetic expressions)
