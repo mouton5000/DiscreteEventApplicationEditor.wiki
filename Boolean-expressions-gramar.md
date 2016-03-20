@@ -201,6 +201,100 @@ If the input evaluation is empty and if the database contains the properties pAg
 - `pAge('Age' = 20)` is true and returns twice the empty input evaluation.
 - `pAge('Age' = X)` is true and returns twice the same evaluation (X = 20) and (X = 20).
 
+## Graphics and sound properties
+
+Those properties works the same as the events and classic properties, except that those properties refere to the graphics elements and the sound currently existing : sprites, lines, ellipses, rectangles, polygons and texts.
+
+Those properties have some exclusive keywords that can be used to check the property of the graphics elements associated with.
+
+
+### Sprites
+
+A sprite property name starts with 'gs' and is associated with a sprite drawed on the screen. Then, as for the events and the properties the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gsHero`, `gsTREE`, ... And, finally, a list of arguments and keyword arguments.
+
+The exclusive keywords of the sprite properties are:
+- `filename` for the name of the file of the sprite.
+- `x` for the abscissa.
+- `y` for the ordinate.
+- `z` for the z-index.
+- `rotate` for the rotation angle of the sprite.
+- `scale` for the scaling parameter of the sprite.
+There is no quotes surrounding those keywords.
+
+For example,
+- `gsHero(22, 'Level' = 12, x = X, y = Y)` is true if there is a sprite on the screen named Hero with 1 argument of value 22 and one keyword argument of key 'Level' and value 12. The evaluation then associates X and Y respectively with the abscissa and the ordinate of the sprite.
+
+
+### Lines
+
+A line property name starts with 'gl' and is associated with a line drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `glWall`, `glSeparator`, ... And, finally, a list of arguments and keyword arguments.
+
+The exclusive keywords of the line properties are:
+- `x1` for the abscissa of the first point.
+- `y1` for the ordinate of the first point.
+- `x2` for the abscissa of the second point.
+- `y2` for the ordinate of the second point.
+- `z` for the z-index of the line.
+- `width` for the width of the line.
+- `color` for the color of the line.
+There is no quotes surrounding those keywords.
+
+### Oval
+
+An oval property name starts with 'go' and is associated with an oval or a circle drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `goSun`, `goHead`, ... And, finally, a list of arguments and keyword arguments.
+
+The exclusive keywords of the oval properties are:
+- `x` for the abscissa of the center.
+- `y` for the ordinate of the center.
+- `w` for the width of the oval.
+- `h` for the height of the oval.
+- `z` for the z-index of the oval.
+- `width` for the width of the oval.
+- `color` for the color of the oval.
+There is no quotes surrounding those keywords.
+
+### Rectangles
+
+A rectangle property name starts with 'gr' and is associated with a rectangle drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `grHouse`, `grBox`, ... And, finally, a list of arguments and keyword arguments.
+
+The exclusive keywords of the rectangle properties are:
+- `x` for the abscissa of the upperleft corner.
+- `y` for the ordinate of the upperleft corner.
+- `w` for the width of the rectangle.
+- `h` for the height of the rectangle.
+- `z` for the z-index of the rectangle.
+- `width` for the width of the rectangle.
+- `color` for the color of the rectangle.
+There is no quotes surrounding those keywords.
+
+
+### Polygons
+
+A polygon property name starts with 'gp' and is associated with a polygon drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gpTemple`, `gpRock`, ... And, finally, a list of arguments and keyword arguments.
+
+The exclusive keywords of the polygon properties are:
+- `xi`, where i is an integer, for the abscissa of the i-th point of the polygon.
+- `yi`, where i is an integer, for the ordinate of the i-th point of the polygon.
+- `z` for the z-index of the polygon.
+- `width` for the width of the polygon.
+- `color` for the color of the polygon.
+There is no quotes surrounding those keywords.
+
+
+### Texts
+
+A text property name starts with 'gt' and is associated with a text drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gtScore`, `gtName`, ... And, finally, a list of arguments and keyword arguments.
+
+The exclusive keywords of the text properties are:
+- `text` for the text that is currently displayed on the screen.
+- `x` for the abscissa of the text.
+- `y` for the ordinate of the text.
+- `z` for the z-index of the polygon.
+- `color` for the color of the polygon.
+- `fontName` for the name of the font of the text.
+- `fontSize` for the size of the font of the text.
+There is no quotes surrounding those keywords.
+
 
 ## The `is` operator : manually evaluate a variable
 
@@ -230,7 +324,6 @@ Each token has a counter. At each frame, the token tries to move to another node
 You can use the `timer` operator to wait during some frames before the expression becomes true. 
 - `timer(A)`, where A is an arithmetic expression, is interpreted as true if the token trying to go through the arc has tried a number of times which equals the value of A. The input evaluation is returned. 
 
-## Graphical properties
 
 ## The evaluation operators
 
