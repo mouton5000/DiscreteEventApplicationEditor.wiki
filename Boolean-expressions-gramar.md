@@ -11,13 +11,13 @@ For example, if we know that I like pizza and you do not, then we have one prope
 
 Warning : note that the keywords have no capital letter.
 
-## true-false
-In the expressions, you can use "true" and "false" directly. Obviously :
+## `true`-`false`
+In the expressions, you can use `true` and `false` directly. Obviously :
 - `true` is interpreted as true
 - `false` is interpreted as false
 
 ## Boolean operators
-You can also use classic boolean operators : and, or, not.
+You can also use classic boolean operators : `and`, `or`, `not`.
 
 If E1 and E2 are two boolean expressions, then:
 - `E1 and E2` is true if and only if E1 and E2 are true
@@ -72,23 +72,22 @@ If A1 and A2 are two arithmethical expressions (possibly strings expressions) th
 
 ## Properties, events
 
-### Properties and events grammar
-
-A property or an event is described by a name, and one, two or more arguments. Usually, a property remains true during many frames whereas an event is true only during one frame.
-
-To distinguish the properties and the events, a property name starts with 'p' and an event name starts with 'e'. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `pIsTall`, `pIsGreaterThan`, `eMouse2Click`, ... 
-
-Then a property or an event contains a list of arguments and keyword arguments, surrounded by two parenthesis.
-
-### When does a property or an event is true?
-
 What can be called the truth database contains the list of true properties and events and is stored somewhere (which is not really important). A property or an event that is not in the truth database is false, an conversely.
 
 At then end of each frame, each event is deleted from the database. On the contrary, a property is true until it is removed from the database.
 
+A property or an event is described by a name, some arguments and some keyword arguments. Usually, a property remains true during many frames whereas an event is true only during one frame.
+
+The boolean expression of an arc can test if a property or an event is true.
+
+### Properties and events expressions grammar
+
+To distinguish the properties and the events, a property name starts with 'p' and an event name starts with 'e'. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `pIsTall`, `pIsGreaterThan`, `eMouse2Click`, ... 
+
+Then a property or an event contains a list of arguments and keyword arguments. 
+- `pNameOfTheProperty(A1, A2, ..., An, S1 = B1, S2 = B2, ..., Sm = Bm)`, Ai and Bi are arithmetical expressions and Si are strings, is interpreted as "Is there a property in the truth database with name NameOfTheProperty, with n arguments such that the i-th argument is the value of Ai, and such that, for each 1<=j<=m, the property contains a keyword argument such that the key is Sj and the value is the value of Bj.
+
 ### Check if a property with arguments is true
-
-
 
 For example, assuming the database contains a property storing the name and the level of a hero (check the consequences grammar to know how to store and delete a property from the database). Let say that the property is named 'Hero' and that the two arguments are successively the name and the the number of the level of the hero.
 
