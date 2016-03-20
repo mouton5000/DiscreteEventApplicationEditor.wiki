@@ -186,7 +186,7 @@ This is equivalent to
 - `pAtom(NAME, 'atnb' = 6)`.
 
 **You cannot use the unnamed argument as the key of a keyword argument.**
-- `pAtom(NAME, _ = 6)` is not a valid expression.
+- `pAtom(NAME, _ = 6)` is not a valid expression. 
 
 ## The `is` operator : manually evaluate a variable
 
@@ -220,4 +220,22 @@ You can use the `timer` operator to wait during some frames before the expressio
 
 ## The evaluation operators
 
-Some operators take an expression as an argument and modify the evaluation returned by the interpretation of that expression.
+Some operators, `anyEval`, `randomEval`, `uniqueEval`, `minEval`, `maxEval`, take an expression as an argument and modify the evaluation returned by the interpretation of that expression.
+
+
+### The anyEvaluation 
+
+The `anyEval` operator is useful when you need only one evaluation, any evaluation. 
+
+If E is a boolean expression and A is an arithmetic expression 
+- anyEval(E) is true if E is true and the first evaluation returned by E is returned.
+
+For example, in a pokemon like game, when two bad guys see the hero, only one of them attacks (the second one attacks after the first battle is finished). 
+
+- randomEval(E) is true if E is true and a random evaluation returned by E is returned.
+
+Sometimes, the same evaluation is returned twice. For example, if the properties pChildOf('Alice', 'Sandy') and pChildOf('Alice', 'Matt') are true, then
+-
+- uniqueEval(E) is true if E is true and the list of evaluations returned by E without dupplicate is returned.
+- minEval[A](E) is true if E is true and the first evaluation returned by E minimizing the value of A is returned.
+- maxEval[A](E) is true if E is true and the first evaluation returned by E maximizing the value of A is returned.
