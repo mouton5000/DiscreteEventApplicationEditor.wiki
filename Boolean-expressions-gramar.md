@@ -44,7 +44,7 @@ Generally a variable has a value depending on what is true and what is false at 
 
 ### Mathematical operators
 
-Depending on the argument, you can use the following operators :
+If A1 and A2 are expressions which value is a number, you can use the following operators :
 - addition : `A1 + A2`
 - substraction : `A1 - A2` or `-A1`
 - multiply : `A1 * A2`
@@ -52,7 +52,14 @@ Depending on the argument, you can use the following operators :
 - divide integer : `A1 // A2`
 - modulo : `A1 % A2`
 - power : `A1 ** A2`
-- mathematical functions : `cos(A1)`, `sin(A1)`, `ceil(A1)`, ...
+- mathematical number functions : `cos(A1)`, `sin(A1)`, `tan(A1)`, `exp(A1)`, `log(A1)`, `abs(A1)`, `sign(A1)`, `floor(A1)`, `ceil(A1)`, `round(A1)`, `acos(A1)`, `asin(A1)`, `atan(A1)`, `sh(A1)`, `ch(A1)`, `th(A1)`, `ash(A1)`, `ach(A1)`, `ath(A1)`, `rand(A1)` and `randint(A1)`
+
+
+If A1 and A2 are expressions which value is a string, you can use the following operators :
+- concatenation : `A1 + A2`
+- length : `len(A1)`
+
+The concatenation works also if A1 is a string and A2 is a number, and conversely.
 
 ### Parenthesis
 
@@ -82,25 +89,29 @@ The boolean expression of an arc can test if a property or an event is true.
 
 ### Properties and events expressions grammar
 
-To distinguish the properties and the events, a property name starts with 'p' and an event name starts with 'e'. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `pIsTall`, `pIsGreaterThan`, `eMouse2Click`, ... 
+To distinguish the properties and the events, a property name starts with 'p' and an event name starts with 'e'. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `pIsTall`, `pIsGreaterThan`, `eMouse2Click`, ... Then a property or an event contains a list of arguments and keyword arguments. 
 
-Then a property or an event contains a list of arguments and keyword arguments. 
-- `pNameOfTheProperty(A1, A2, ..., An, S1 = B1, S2 = B2, ..., Sm = Bm)`, Ai and Bi are arithmetical expressions and Si are strings, is interpreted as "Is there a property in the truth database with name NameOfTheProperty, with n arguments such that the i-th argument is the value of Ai, and such that, for each 1<=j<=m, the property contains a keyword argument such that the key is Sj and the value is the value of Bj.
+- `pNameOfTheProperty(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`, Ai, Bi and Ci are arithmetical expressions and Si are strings, is interpreted as "Is there a property in the truth database with name NameOfTheProperty, with n arguments such that either the i-th argument is the value of Ai or Ai is an unidentified variable that is identified with the i-th argument, and such that, for each 1<=j<=m, the property contains a keyword argument such that the key is the value pf Bj and either the argument is the value of Cj or Cj is an unidentified variable that is identified with the argument?"
+- `eNameOfTheProperty(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)` is interpreted the same for events instead of properties.
 
-### Check if a property with arguments is true
+Note that the expression must contain the same number of arguments (here n arguments) than the property/event it is testing but the number of keyword arguments (here m keyword arguements) can be lower than the number of keyword arguments of the property/event. We also point out that, although it does not seem useful, one can check the same keyword argument multiple times.
 
-For example, assuming the database contains a property storing the name and the level of a hero (check the consequences grammar to know how to store and delete a property from the database). Let say that the property is named 'Hero' and that the two arguments are successively the name and the the number of the level of the hero.
+### Example : Check if a property with arguments is true
 
-For example, if the hero named Kolji is level 2 and the hero name Nima is level 5 then  
+Assuming the database contains a property storing the name and the level of a hero (check the consequences grammar to know how to store and delete a property from the database). Let say that the property is named 'Hero' and that the two arguments are successively the name and the the number of the level of the hero.
+
+For example, if the hero called 'Kolji' is level 2 and the hero called 'Nima' is level 5 then  
 - `pHero('Kolji', 2)` is true
+- `pHero('Kolji', 1+1)` is true
 - `pHero('Kolji', 5)` is false.
-- `pHero('Kolji', 2) and pHero('Nima', 5)` is true.
+- `pHero('Kolji', 2) and pHero('Nima', 2+3)` is true.
 - `pHero('Kolji', 'Nima')` is false.
+
+Note that the arguments must be in the right order :
+- `pHero(5, 'Nima')` is false.
 
 Note that if an argument is missing , the expression is false :
 - `pHero('Kolji')` is false.
-
-**It is possible that a propery appears twice in the database with different number of arguments.**
 
 ### Check if a property with keyword arguments is true
 
@@ -108,12 +119,21 @@ For example, assuming the database contains the statistics of a hero. Let say th
 
 If the hero is named Kolji and if its 4 statistics are respectively 10, 4, 8 and 3 then:
 - `pStat('Kolji', 'ATK'=10, 'DEF'=4, 'AGI'=8, 'LCK'=3)` is true
-- `pStat('Kolji', 10, 4, 8, 3)` is false
+- `pStat('Kolji', 'AT'+'K'=10, 'DEF'=2+2, 'AGI'=4*2, 'LCK'=3)` is true
+- `pStat('Kolji', 10, 4, 8, 3)` is false, because the property contains 1 argument and 4 keyword arguments and this expression check the existence of a property with 5 arguments.
+- `pStat('Kolji', 'ATK'=8, 'DEF'=4, 'AGI'=8, 'LCK'=3)` is false
+- `pStat('Kolji', 'ATK'='10', 'DEF'=4, 'AGI'=8, 'LCK'=3)` is false
+
+Note that the keyword arguments can be in any order: 
+- `pStat('Kolji', 'LCK'=3, 'AGI'=8, 'ATK'=10, 'DEF'=4)` is true
 
 Note that a keyword argument can be missing, contrary to the other arguments:
 - `pStat('Kolji', 'AGI'=8, 'LCK'=3)` is true
 - `pStat('Kolji')` is true
 - `pStat('AGI'=8, 'LCK'=3)` is false
+
+Note that a keyword argument can be checked multiple times:
+- `pStat('Kolji', 'AGI'=8, 'AGI'=5+3)` is true
 
 ### Harder example : using variables
 
@@ -121,25 +141,21 @@ Assuming now you have a property 'Level' storing the level of the main character
 `pLevel(1) or pLevel(2) or pLevel(3)`
 
 This is acceptable, but what if you want to check if the level is less than 50? You should use a variable as following
+- `pLevel(X) and X <= 50`
 
-`pLevel(X) and X <= 50`
- 
-- The system check if at least one property in the database is named "Level"
-- the system check if, among the "Level" properties, at least one contains one argument.
-- for each of those arguments, X is unified with that argument (it has the same value) and `X <= 50` is tested.
-- if X is an integer and less than 50 for at least one of its values, the expression is true.
+The system check if at least one property in the database is named "Level". Then, it checks if, among the "Level" properties, at least one contains one argument. For each of those arguments, X is unified with that argument (it has the same value) and `X <= 50` is tested. If X is an integer and less than 50 for at least one of its values, the expression is true and the evaluation of X is returned. It works as in the Prolog language.
 
 **A variable can be used in an arithmetical expression if and only if it was previously unified with an argument of a property or an event.**
 
 If the database stores, for each city in the world, the GPS coordinates as in the following example : 
 `pCoord('Paris',48,2)`. You want to check if there is at least one city for which the latitude equals the longitude divided by 2.
-
-`pCoord(C,Lat,2*Lat)` returns true if such a city exists. C is unified with the name of that city and Lat is unified with the latitude. 
+- `pCoord(C,Lat,2*Lat)` returns true if such a city exists. C is unified with the name of that city and Lat is unified with the latitude. 
 
 You **cannot** use an arithmetical expression containing a variable if that variable is not unified : 
-`pCoord(C,Long/2,Long)` is not a valid expression.
+`pCoord(C,Long/2,Long)` is false as it is not a valid expression.
 
-It would also be possible to use the following expression : `pCoord(C,Lat,Long) and Long == 2 * Lat`.
+It would also be possible to use the following expression: 
+- `pCoord(C,Lat,Long) and Long == 2 * Lat`.
 
 
 **Note that multiple values can be unified with a variable.** When such an expression is evaluated, the list of every possible evaluations is returned.
