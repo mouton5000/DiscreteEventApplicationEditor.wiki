@@ -87,7 +87,7 @@ If A1 and A2 are two arithmethical expressions (possibly strings expressions) th
 - `A1 == A2` and the input evaluation is returned.
 - `A1 != A2` (test if A1 and A2 are not equals, similar to `not(A1 == A2)`) and the input evaluation is returned.
 
-## Properties, events
+## Properties and events
 
 What can be called the truth database contains the list of true properties and events and is stored somewhere (which is not really important). A property or an event that is not in the truth database is false, an conversely.
 
@@ -215,6 +215,8 @@ Each token has a counter. At each frame, the token tries to move to another node
 
 You can use the `timer` operator to wait during some frames before the expression becomes true. 
 - `timer(A)`, where A is an arithmetic expression, is interpreted as true if the token trying to go through the arc has tried a number of times which equals the value of A. The input evaluation is returned. 
+
+## Graphical properties
 
 ## The evaluation operators
 
