@@ -9,19 +9,28 @@ For example, if we know that I like pizza and you do not, then we have one prope
 
 Warning : note that the keywords have no capital letter.
 
-When an expression is true, one or more evaluations of the variables is returned. Then the token moves and, for each evaluation, applies some consequences (like "Draw a circle here", "move that sprite there", "add a token in that part of the graph",... See the related page for more information). If no variable was unified, an empty evaluation is returned. If the expression is false, no evaluation is returned and the token does not move through that arc.
+
+## Evaluations
+
+The expression can contain variables. When the expression is true, one or more evaluations of the variables is returned. Then the token moves and, for each evaluation, applies some consequences (like "Draw a circle here", "move that sprite there", "add a token in that part of the graph",... See the related page for more information). 
+
+If the expression is true but no variable was evaluated, an empty evaluation is returned. If the expression is false, no evaluation is returned and the token does not move through that arc.
+
+Before the expression is interpreted, some variable may possibly have an evaluation. We denote this evaluation as the **previous evaluation**. Usually, the previous evaluation is empty. If the expression is true but no variable was evaluated, the previous evaluation is returned.
 
 ## `true`-`false`
 In the expressions, you can use `true` and `false` directly. Obviously :
-- `true` is interpreted as true and an empty evaluation is returned.
+- `true` is interpreted as true and the previous evaluation is returned.
 - `false` is interpreted as false.
 
 ## Boolean operators
 You can also use classic boolean operators : `and`, `or`, `not`.
 
 If E1 and E2 are two boolean expressions, then:
-- `E1 and E2` is true if and only if E1 is true, and, for each evaluation returned by E1, E2 is true. The returned evaluation is, for each evaluation returned by E2, the union of that evaluation and the evaluation returned by E1.
 - `E1 or E2` is true if and only if E1 or E2 is true and the union of the evaluations returned by E1 and E2 is returned.
+- `E1 and E2` is true if and only if 
+-- E1 is true
+-- for each evaluation EVAL returned by E1, E2 is true. The returned evaluation is, for each evaluation returned by E2, the union of that evaluation and the evaluation returned by E1.
 - `not E1` is true if and only if E1 is false, and an empty evaluation is returned.
 
 ## Arguments (Arithmetic expressions)
