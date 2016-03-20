@@ -174,19 +174,33 @@ You **cannot** use an arithmetic expression containing a variable if that variab
 It would also be possible to use the following expression: 
 - `pCoord(C,Lat,Long) and Long == 2 * Lat`.
 
-### The unnamed argument : ignore this
+### The unnamed argument : ignore an argument
 
-If the database stores, each time the user clicks on a part of the screen, an event named "MouseCoords" with two arguments (the abscissa and the ordinate of the clicked pixel), and assuming you are interested in the ordinated of the pixel but not its abscissa, you can use the unnamed argument `_` which means 'whatever is this value, the event is true' :
-- `eMouseCoords(_,Y)` is true if Y is not evaluated of if Y is evaluated with the value of the ordinate of the clicked pixel. In the first case, Y is evaluated with that value. An evaluation containing the input evaluation and, in the first case, the new evaluation of Y is returned.
+You can use the unnamed argument `_` to ignore an argument or a keyword argument. This means 'whatever is this value, the property/event is true'.
 
-Even if this is not necessary, this unnamed argument can also be used for keyword arguments. We assume the database stores a list of atoms with a property named "Atom", with one argument, the name of the atom, and two keyword arguments, its atomic number with keyword 'atnb' and its molar mass with keyword 'mm'. If you search for the name of an atom which atomic number is 6, then you can use
-- `pAtom(NAME, 'atnb' = 6, 'mm'=_)`.
+We assume the database stores a list of atoms with a property named "Atom", with one argument, the name of the atom, and two keyword arguments, its atomic number with keyword 'atnb' and its molar mass with keyword 'mm'. For example, it contains pAtom('Carbon 12', 'atnb' = 6, 'mm' = 12). 
+- `pAtom(_, 'atnb' = 18, 'mm' = 40)` is true and returns the input evaluation if there is an atom with atomic number 18 and molar mass 40, whatever its name is.
+
+Even if this is not necessary, this unnamed argument can also be used for keyword arguments.
+- `pAtom(NAME, 'atnb' = _, 'mm'=1)`, which is true and returns the evaluation (NAME = 'Hydrogen1').
 
 This is equivalent to 
-- `pAtom(NAME, 'atnb' = 6)`.
+- `pAtom(NAME, 'mm'=1)`.
 
 **You cannot use the unnamed argument as the key of a keyword argument.**
 - `pAtom(NAME, _ = 6)` is not a valid expression. 
+
+### Copy of the same evaluation
+
+The unnamed argument and the keyword arguments may cause an evaluation to be returned twice.
+
+For example, if the input evaluation is empty and if the database contains the properties pNeighbors('Paul', 'Math') and pNeighbors('Paul', 'Jack'):
+- `pNeighbors(X, _)` is true and returns twice the same evaluation : (X = 'Paul') and (X = 'Paul').
+
+If the input evaluation is empty and if the database contains the properties pAge('Name' = 'Paul', 'Age' = 20) and pAge('Name' = 'Jack', 'Age' = 20):
+- `pAge('Age' = 20)` is true and returns twice the empty input evaluation.
+- `pAge('Age' = X)` is true and returns twice the same evaluation (X = 20) and (X = 20).
+
 
 ## The `is` operator : manually evaluate a variable
 
@@ -227,7 +241,7 @@ For example, in a pokemon like game, when two bad guys see the hero, only one of
 
 We use this example for each of the operators.
 
-### The any Evaluation 
+### The any evaluation 
 
 The `anyEval` operator is useful when you need only one evaluation, any evaluation. 
 
@@ -238,7 +252,7 @@ For example
 -  `anyEval(pBadGuy(_, X, Y))` returns true and one evaluation is returned : (X = 10, Y = 10).
 
 
-### The random Evaluation 
+### The random evaluation 
 
 If E is a boolean expression then
 - randomEval(E) is true if E is true and a random evaluation returned by E is returned.
@@ -247,10 +261,26 @@ For example
 -  `randomEval(pBadGuy(_, X, Y))` returns true and one of those evaluations is choosen and returned with probability 1/3 : (X = 10, Y = 10), (X = 20, Y = 20) or (X = 20, Y = 5).
 
 
+### The unique evaluation 
 
-### The unique Evaluation 
+The interpretation of an expression may returns multiple times the same evaluation due to the unnamed argument and keyword arguments. The unique evaluation removes every dupplicates.
 
--
-- uniqueEval(E) is true if E is true and the list of evaluations returned by E without dupplicate is returned.
+If E is a boolean expression then
+- uniqueEval(E) is true if E is true and the list of every distinct evaluation returned by E is returned.
+
+For example 
+-  `pBadGuy(_, X, _)` returns true and three evaluations are returned : (X = 10), (X = 20) and (X = 20).
+-  `uniqueEval(pBadGuy(_, X, _))` returns true and two evaluations are returned : (X = 10) and (X = 20).
+
+
+### The minimum and the maximuù evaluation 
+
+If E is a boolean expression and A is an arithmetic expression then
 - minEval[A](E) is true if E is true and the first evaluation returned by E minimizing the value of A is returned.
 - maxEval[A](E) is true if E is true and the first evaluation returned by E maximizing the value of A is returned.
+
+For example 
+-  `minEval[Y](pBadGuy(_, X, Y))` returns true and one evaluations are returned : (X = 20, Y = 5).
+-  `maxEval[Y](pBadGuy(_, X, Y))` returns true and one evaluations are returned : (X = 20, Y = 20).
+-  `minEval[ID * Y](pBadGuy(ID, X, Y))` returns true and one evaluations are returned : (ID = 1, X = 10, Y = 10).
+
