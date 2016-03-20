@@ -377,3 +377,10 @@ For example
 -  `maxEval[Y](pBadGuy(_, X, Y))` returns true and one evaluations are returned : (X = 20, Y = 20).
 -  `minEval[ID * Y](pBadGuy(ID, X, Y))` returns true and one evaluations are returned : (ID = 1, X = 10, Y = 10).
 
+## Comments
+
+There are two categories of comments. 
+- the python like comments starting with `#` and ending at the end of the line
+- the C like comments starting with `/*` and ending with `*/`.
+
+You cannot put a comment in the middle of a string.
