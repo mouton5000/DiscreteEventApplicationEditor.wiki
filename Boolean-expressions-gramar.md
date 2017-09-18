@@ -209,7 +209,7 @@ If the input evaluation is empty and if the database contains the properties pAg
 
 ## Graphics and sound properties
 
-Those properties works the same as the events and classic properties, except that those properties refere to the graphics elements and the sound currently existing : sprites, lines, ellipses, rectangles, polygons and texts.
+Those properties works the same as the events and classic properties, except that those properties refer to the graphics elements and the sound currently existing : sprites, lines, ellipses, rectangles, polygons and texts.
 
 Those properties have some exclusive keywords that can be used to check the property of the graphics elements associated with.
 
@@ -372,11 +372,11 @@ For example
 -  `uniqueEval(pBadGuy(_, X, _))` returns true and two evaluations are returned : (X = 10) and (X = 20).
 
 
-### The minimum and the maximuù evaluation 
+### The minimum and the maximum evaluation 
 
 If E is a boolean expression and A is an arithmetic expression then
-- minEval[A](E) is true if E is true and the first evaluation returned by E minimizing the value of A is returned.
-- maxEval[A](E) is true if E is true and the first evaluation returned by E maximizing the value of A is returned.
+- minEval\[A\](E) is true if E is true and the first evaluation returned by E minimizing the value of A is returned.
+- maxEval\[A\](E) is true if E is true and the first evaluation returned by E maximizing the value of A is returned.
 
 For example 
 -  `minEval[Y](pBadGuy(_, X, Y))` returns true and one evaluations are returned : (X = 20, Y = 5).
