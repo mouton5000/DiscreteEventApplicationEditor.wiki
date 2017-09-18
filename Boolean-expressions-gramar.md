@@ -114,7 +114,7 @@ Note that the expression must contain the same number of arguments (here n argum
 
 ### Example : Check if a property with arguments is true
 
-Assuming the database contains a property storing the name and the level of a hero (check the consequences grammar to know how to store and delete a property from the database). Let say that the property is named 'Hero' and that the two arguments are successively the name and the the number of the level of the hero.
+Assuming the database contains a property storing the name and the level of a hero (check the consequences grammar to know how to store and delete a property from the database). Let say that the property is named 'Hero' and that the two arguments are successively the name and the number of the level of the hero.
 
 For example, if the hero called 'Kolji' is level 2 and the hero called 'Nima' is level 5 then  
 - `pHero('Kolji', 2)` is true. The input evaluation is returned.
@@ -158,10 +158,10 @@ Note that a keyword argument can be checked multiple times:
 Assuming now you have a property 'Level' storing the level of the main character. You want to check if it is less or equal to 3, you could use the following expression :
 - `pLevel(1) or pLevel(2) or pLevel(3)`.
 
-This is acceptable, but what if you want to check if the level is less than 50? You should use a variable as following
+This is acceptable, but what if you want to check if the level is less than 50? You should use a variable as in the following example
 - `pLevel(X) and X <= 50`.
 
-The system check if at least one property in the database is named "Level". Then, it checks if, among the "Level" properties, at least one contains one argument. For each of those properties, X is evaluated with that argument (it has the same value) and `X <= 50` is tested. If X is an integer and less than 50 for at least one of its values, the expression is true and the evaluation of X is returned (thus more than one evaluation can be returned). It works as in the Prolog language.
+The system checks if at least one property in the database is named "Level". Then, it checks if, among the "Level" properties, at least one contains one argument. For each of those properties, X is evaluated with that argument (it has the same value) and `X <= 50` is tested. If X is an integer and less than 50 for at least one of its values, the expression is true and the evaluation of X is returned (thus more than one evaluation can be returned). It works as in the Prolog language.
 
 For example, if pLevel(1), pLevel(37) and pLevel(54) are true, then
 - `pLevel(X) and X <= 50` is true and two evaluations of X are returned : X = 1 and X = 37.
