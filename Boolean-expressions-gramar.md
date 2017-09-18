@@ -85,12 +85,13 @@ For example :
 ## Comparison operators
 
 If A1 and A2 are two arithmethical expressions (possibly strings expressions) then one can use the following operators :
-- `A1 >= A2` and the input evaluation is returned.
-- `A1 > A2` and the input evaluation is returned.
-- `A1 <= A2` and the input evaluation is returned.
-- `A1 < A2` and the input evaluation is returned.
-- `A1 == A2` and the input evaluation is returned.
-- `A1 != A2` (test if A1 and A2 are not equals, similar to `not(A1 == A2)`) and the input evaluation is returned.
+- `A1 >= A2`.
+- `A1 > A2`.
+- `A1 <= A2`.
+- `A1 < A2`.
+- `A1 == A2`.
+- `A1 != A2` (test if A1 and A2 are not equals, similar to `not(A1 == A2)`).
+
 
 ## Properties and events
 
