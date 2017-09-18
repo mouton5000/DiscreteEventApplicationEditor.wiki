@@ -12,11 +12,16 @@ Warning : note that the keywords have no capital letter.
 
 ## Evaluations
 
-The expression can contain variables. When the expression is true, one or more evaluations of the variables is returned. Then the token moves and, for each evaluation, applies some consequences (like "Draw a circle here", "move that sprite there", "add a token in that part of the graph",... See the related page for more information). 
+An expression can contain variables (in capital letters like `X` or `VAR1`). A variable can be evaluated, which means that we give a value to it. When an expression is false, it means that, regardless of the value of the variables of the expression, this expression is false. When the expression may be true, every evaluation of the variables that make the expression true is returned. (Then the token moves and, for each evaluation, applies some consequences like "Draw a circle here", "move that sprite there", "add a token in that part of the graph",... See the related page for more information). 
 
 If the expression is true but no variable was evaluated, an empty evaluation is returned. If the expression is false, no evaluation is returned and the token does not move through that arc.
 
 Before the expression is interpreted, some variable may possibly have an evaluation. We denote this evaluation as the **input evaluation**. Usually, the input evaluation is empty. If the expression is true but no variable was evaluated, the input evaluation is returned.
+
+For instance, if we consider the previous pizza example:
+- `pLikePizza(X)` should be true
+- `X is 'me' and pLikePizza(X)` should be true
+- `pLikePizza(X) and pLikePizza(Y) and X != Y` should be true if there exists two distinct people that like pizza.
 
 ## `true`-`false`
 In the expressions, you can use `true` and `false` directly. Obviously :
