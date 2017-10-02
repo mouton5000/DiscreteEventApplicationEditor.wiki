@@ -18,6 +18,16 @@ Here is an example of list of consequences :
 - `add pNewElement('value' = X + 2); edit globals('fps', 60); add toAnimation(POSITION=2);` adds a property called `NewElement` with one keyword property with key 'value' and with value `X + 2` where `X` is a variable previously evaluated by the token while it went through the arc ; then it edits the fps of the game to 60 and, finally, it adds a new token to the node with id `Animation`, this new token enters the arc with an existing evaluation of the variable `POSITION` with value 2.
 - `edit grTable(id = 34 | color = '44F4F4'); add X;` edits an existing rectangle to the panel of the game and changes it colors to `'44F4F4'`, each shape has an id, this one must satisfy `id = 34` ; then it adds `X`, where `X` is an existing evaluated variable, to the current token so that, until this variable is removed, each time the token enters an arc, it enters with an existing evaluation of `X` (it will be evaluated with the current value of `X`).
 
+# Arguments (Arithmetic expressions)
+
+Many consequences uses evaluated arithmetic expressions as argument. Those expressions use exactly the same grammar than the arithmetical expression describe in the Boolean expressions grammar page.
 
 # Manage properties and events
 
+To distinguish the properties and the events, a property name starts with 'p' and an event name starts with 'e'. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example pIsTall, pIsGreaterThan, eMouse2Click, ... Then a property or an event contains a list of arguments and keyword arguments.
+
+## Add a property or an event
+
+In order to add a property or an event to the truth database, use the following expression:
+- `add pNameOfTheProperty(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`, where Bi are arithmetic expressions and where Ai and Ci are arithmetic expressions, is interpreted as "add one property in the truth database with name NameOfTheProperty, with n arguments of value Ai and m keyword arguments such that the key is the value of Bj and either Cj is an arithmetic expression and the argument is the value of Cj".
+- `add eNameOfTheProperty(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)` add similarly an event with n arguments and m keyword arguments.
