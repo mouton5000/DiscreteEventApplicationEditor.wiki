@@ -28,6 +28,14 @@ To distinguish the properties and the events, a property name starts with 'p' an
 
 ## Add a property or an event
 
-In order to add a property or an event to the truth database, use the following expression:
-- `add pNameOfTheProperty(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`, where Bi are arithmetic expressions and where Ai and Ci are arithmetic expressions, is interpreted as "add one property in the truth database with name NameOfTheProperty, with n arguments of value Ai and m keyword arguments such that the key is the value of Bj and either Cj is an arithmetic expression and the argument is the value of Cj".
-- `add eNameOfTheProperty(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)` add similarly an event with n arguments and m keyword arguments.
+In order to add a property or an event to the truth database, use the following expressions:
+- `add pNameOfTheProperty(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`, where Ai, Bi, Ci are arithmetic expressions, is interpreted as "add one property in the truth database with name NameOfTheProperty, with n arguments of value Ai and m keyword arguments such that the key is the value of Bj and the argument is the value of Cj".
+- `add eNameOfTheProperty(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)` adds similarly an event with n arguments and m keyword arguments.
+
+## Remove a property or an event
+
+In order to remove a property or an event from the truth database, use the following expressions:
+- `remove pNameOfTheProperty(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`, where Bi are arithmetic expressions and where Ai and Ci are unnamed arguments or arithmetic expressions, is interpreted as "remove one property in the truth database with name NameOfTheProperty, with n arguments of value Ai (or is ignored if Ai is an unnamed argument) and m keyword arguments such that the key is the value of Bj and the argument is the value of Cj (or is ignored if Ai is an unnamed argument)".
+- `add eNameOfTheProperty(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)` removes similarly an event with n arguments and m keyword arguments.
+
+## Edit a property or an event
