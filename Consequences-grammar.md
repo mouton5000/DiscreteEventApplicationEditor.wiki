@@ -66,10 +66,10 @@ In order to edit a property or an event of the truth database, use the following
 
 
 If the truth database contains a property called Level listing heroes with as argument their level and as keyword arguments their names and category: for instance, there are two soldiers called 'Bau' and 'Bui' with respective levels 20 and 22, then `pLevel(20, 'Cat' = 'Soldier', 'Name' = 'Bau')` and `pLevel(22, Cat = 'Soldier', Name = 'Bui')` are in the truth database
--`edit pLevel(_, 'Cat' = 'Soldier' | _, Cat= 'Archer' ) ` edits the two properties and set the keyword arguement 'Cat' from 'Soldier' to 'Archer'
+- `edit pLevel(_, 'Cat' = 'Soldier' | _, Cat= 'Archer' ) ` edits the two properties and set the keyword arguement 'Cat' from 'Soldier' to 'Archer'
 - `edit pLevel(10 | _, Cat= 'Archer' ) ` edits no property as no property has a level 10
 - `edit pLevel('Name' = 'Bau' | _, Cat= 'Archer' ) ` set the category of 'Bau' to 'Archer'
--`edit pLevel(_, 'Cat' = 'Soldier' | 21) ` edits the two properties and set the level to 21
+- `edit pLevel(_, 'Cat' = 'Soldier' | 21) ` edits the two properties and set the level to 21
 
 
 It is not possible to set a different value for 'Bau' and 'Bui' using that expression. Thus, for instance increasing the level of the two properties at the same time is not possible. A first way could be to use two different expressions, one for 'Bau' and one for 'Bui'. This is not very user friendly if you have to change the level of many character. To do so, we can use the self argument '@'. 
