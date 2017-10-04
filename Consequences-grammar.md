@@ -73,8 +73,7 @@ If the truth database contains a property called Level listing heroes with as ar
 
 
 It is not possible to set a different value for 'Bau' and 'Bui' using that expression. Thus, for instance increasing the level of the two properties at the same time is not possible. A first way could be to use two different expressions, one for 'Bau' and one for 'Bui'. This is not very user friendly if you have to change the level of many character. To do so, we can use the self argument '@'. 
-
--`edit pLevel(_, 'Cat' = 'Soldier' | @ + 1) ` edits the two properties and increases the level by 1. We would then have in the truth database: `pLevel(21, 'Cat' = 'Soldier', 'Name' = 'Bau')` and `pLevel(23, Cat = 'Soldier', Name = 'Bui')`
+- `edit pLevel(_, 'Cat' = 'Soldier' | @ + 1) ` edits the two properties and increases the level by 1. We would then have in the truth database: `pLevel(21, 'Cat' = 'Soldier', 'Name' = 'Bau')` and `pLevel(23, Cat = 'Soldier', Name = 'Bui')`
 
 The self argument can also be used with strings.
--`edit pLevel(_ | _, 'Cat' = @ + ' of the order', 'name' = 'Super '+ @) ` edits the two properties and change their categories and names. We would then have in the truth database: `pLevel(20, 'Cat' = 'Soldier of the order', 'Name' = 'Super Bau')` and `pLevel(22, Cat = 'Soldier of the order', Name = 'Super Bui')`.
+- `edit pLevel(_ | _, 'Cat' = @ + ' of the order', 'name' = 'Super '+ @) ` edits the two properties and change their categories and names. We would then have in the truth database: `pLevel(20, 'Cat' = 'Soldier of the order', 'Name' = 'Super Bau')` and `pLevel(22, Cat = 'Soldier of the order', Name = 'Super Bui')`.
