@@ -215,6 +215,14 @@ If the input evaluation is empty and if the database contains the properties pAg
 - `pAge('Age' = 20)` is true and returns twice the empty input evaluation.
 - `pAge('Age' = X)` is true and returns twice the same evaluation (X = 20) and (X = 20).
 
+### The `id` keyword
+
+Each property or event is associated with a unique identifier that can be used to quickly identify, edit and remove it later (see also the Consequences Grammar page). This id can be obtained by identifying a variable with the `id` keyword argument of the property or the event as in the following example.
+
+- `pAge('Age' = X, id = ID)`
+
+Note that the `id` key is not surroundded by two quotes.
+
 ## Graphics properties
 
 Those properties works the same as the events and classic properties, except that those properties refer to the graphics elements : sprites, lines, ellipses, rectangles, polygons and texts.
