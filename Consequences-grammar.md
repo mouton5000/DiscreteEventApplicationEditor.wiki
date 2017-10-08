@@ -227,3 +227,15 @@ Three global properties can be edited during the execution : the current fps, th
 - edit globals(fps, A), where A is an arithmetic expression, edit the current number of fps to the value of A.
 - edit globals(screenWidth, A), where A is an arithmetic expression, edit the current width of the window to the value of A.
 - edit globals(screenHeight, A), where A is an arithmetic expression, edit tthe current width of the height to the value of A.
+
+# Manage the tokens
+
+## Add a token
+
+A token can be added with the following consequence:
+- `add toNameOfANode(VAR1 = A1, VAR2 = A2, ..., VARn = An)`, where VAR1, VAR2, ..., VARn are (not necessarily evaluated) variables names and where A1, A2, ..., An are arithmetic expressions, creates a new token and put it in the node of name `NameOfANode`. This node will have an evaluation: the variable VARi will be evaluated with the value of Ai. 
+
+## Remove a token
+
+It is possible to remove the current token (the one executing the current set of consequences) with:
+- `remove token`
