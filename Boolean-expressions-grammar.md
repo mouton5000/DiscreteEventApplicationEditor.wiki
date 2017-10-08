@@ -227,7 +227,7 @@ Note that the `id` key is not surroundded by two quotes.
 
 Those properties works the same as the events and classic properties, except that those properties refer to the graphics elements : sprites, lines, ellipses, rectangles, polygons and texts.
 
-Those properties have some exclusive keywords that can be used to check the property of the graphics elements associated with.
+Those properties have some exclusive keywords that can be used to check the property of the graphics elements associated with. It is also possible to use the `id` keyword argument with those properties.
 
 
 ### Sprites
