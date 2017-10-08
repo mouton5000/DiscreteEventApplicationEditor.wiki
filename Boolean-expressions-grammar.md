@@ -57,6 +57,14 @@ A variable is described by a name with capital letters, digits or an underscore.
 
 Generally a variable has a value depending on what is true and what is false at the current frame. See Properties and Events.
 
+### Global values
+
+Three global values can be used in an arithmetic expression : the current fps, the width and the height of the screen.
+
+- `globals('fps')` equals the current number of fps
+- `globals('screenWidth')` equals the current width of the window
+- `globals('screenHeight')` equals the current height of the window
+
 ### Mathematical operators
 
 If A1 and A2 are expressions which value is a number, you can use the following operators :
