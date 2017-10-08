@@ -77,3 +77,29 @@ It is not possible to set a different value for 'Bau' and 'Bui' using that expre
 
 The self argument can also be used with strings.
 - `edit pLevel(_ | _, 'Cat' = @ + ' of the order', 'name' = 'Super '+ @) ` edits the two properties and change their categories and names. We would then have in the truth database: `pLevel(20, 'Cat' = 'Soldier of the order', 'Name' = 'Super Bau')` and `pLevel(22, Cat = 'Soldier of the order', Name = 'Super Bui')`.
+This operation can also be done with variables. However, using the self argument is more efficient and simpler.
+
+# Graphics and sound properties
+
+Those properties works the same as the events and classic properties, except that those properties refer to the graphics elements and the sound currently existing : sprites, lines, ellipses, rectangles, polygons, texts and sounds.
+
+Those properties have some exclusive keywords that can be used to check and edit the property of the graphics elements associated with.
+
+## Sprites
+
+A sprite property name starts with 'gs' and is associated with a sprite drawed on the screen. Then, as for the events and the properties the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example gsHero, gsTREE, ... And, finally, a list of arguments and keyword arguments.
+
+It is possible to add, remove and edit a sprite using the three following consequences:
+
+- `add gsNameOfTheSprite(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `remove gsNameOfTheSprite(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `edit gsNameOfTheSprite(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm | A1', A2', ..., An', B1' = C1', B2' = C2', ..., Bp' = Cp')`
+
+The exclusive keywords of the sprite properties are:
+
+    `filename` for the name of the file of the sprite.
+    `x` for the abscissa.
+    `y` for the ordinate.
+    `z` for the z-index.
+    `rotate` for the rotation angle of the sprite.
+    `scale` for the scaling parameter of the sprite. There is no quotes surrounding those keywords.
