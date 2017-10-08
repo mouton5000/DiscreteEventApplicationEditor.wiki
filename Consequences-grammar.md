@@ -52,6 +52,7 @@ In order to add a property or an event to the truth database, use the following 
 
 In order to remove a property or an event from the truth database, use the following expressions:
 - `remove pNameOfTheProperty(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`, where Bi are arithmetic expressions and where Ai and Ci are unnamed arguments or arithmetic expressions, is interpreted as "remove **every** properties in the truth database with name NameOfTheProperty, with n arguments of value Ai (or is ignored if Ai is an unnamed argument) and m keyword arguments such that the key is the value of Bj and the argument is the value of Cj (or is ignored if Ai is an unnamed argument)".
+- `remove pNameOfTheProperty(id = A)`, where A is an arithmetic expression, removes the property for which the id is the value of A. It is possible to add arguments and keyword arguments to that expression but all of them will be ignored. 
 - it is not possible to remove an event as an event automatically disappear one iteration after it was created.
 
 ## Edit a property
@@ -59,17 +60,19 @@ In order to remove a property or an event from the truth database, use the follo
 
 In order to edit a property or an event of the truth database, use the following expressions:
 - `edit pNameOfTheProperty(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm | A1', A2', ..., An', B1' = C1', B2' = C2', ..., Bp' = Cp')`, where Bi and Bi' are arithmetic expressions and where Ai, Ai', Ci and Ci' are unnamed arguments or arithmetic expressions, is interpreted as "edit **every** properties in the truth database with name NameOfTheProperty, with n arguments of value Ai (or is ignored if Ai is an unnamed argument) and m keyword arguments such that the key is the value of Bj and the argument is the value of Cj (or is ignored if Ai is an unnamed argument): the ith-argument of the property is replaced with the value of Ai' and, for every keyword argument with key Bi', replace the arguement with the value of Ci'". Note that if the value of Bi' is not the key of a keyword argument of the property, then the edition is not done. Nevertheless, the keys Bi' should not necessarily be the same than the keys Bi'. 
+- `edit pNameOfTheProperty(id = A | A1', A2', ..., An', B1' = C1', B2' = C2', ..., Bp' = Cp')`, where A is an arithmetic expression, where Bi' are arithmetic expressions and where Ai' and Ci' are unnamed arguments or arithmetic expressions, edits the property for which the id is the value of A the same way as the previous consequence expression. It is possible to add arguments and keyword arguments to the first part of the expression but all of them will be ignored. 
 - it is not possible to remove an event as an event automatically disappear one iteration after it was created.
 
 
 ### Examples
 
 
-If the truth database contains a property called Level listing heroes with as argument their level and as keyword arguments their names and category: for instance, there are two soldiers called 'Bau' and 'Bui' with respective levels 20 and 22, then `pLevel(20, 'Cat' = 'Soldier', 'Name' = 'Bau')` and `pLevel(22, Cat = 'Soldier', Name = 'Bui')` are in the truth database
+If the truth database contains a property called Level listing heroes with as argument their level and as keyword arguments their names and category: for instance, there are two soldiers called 'Bau' and 'Bui' with respective levels 20 and 22, then `pLevel(20, 'Cat' = 'Soldier', 'Name' = 'Bau')` and `pLevel(22, Cat = 'Soldier', Name = 'Bui')` are in the truth database with respective ids 10 and 121.
 - `edit pLevel(_, 'Cat' = 'Soldier' | _, Cat= 'Archer' ) ` edits the two properties and set the keyword arguement 'Cat' from 'Soldier' to 'Archer'
 - `edit pLevel(10 | _, Cat= 'Archer' ) ` edits no property as no property has a level 10
 - `edit pLevel('Name' = 'Bau' | _, Cat= 'Archer' ) ` set the category of 'Bau' to 'Archer'
 - `edit pLevel(_, 'Cat' = 'Soldier' | 21) ` edits the two properties and set the level to 21
+- `edit pLevel(id = 10 | 21) ` edits the property of 'Bau' and set the level to 21
 
 
 It is not possible to set a different value for 'Bau' and 'Bui' using that expression. Thus, for instance increasing the level of the two properties at the same time is not possible. A first way could be to use two different expressions, one for 'Bau' and one for 'Bui'. This is not very user friendly if you have to change the level of many character. To do so, we can use the self argument '@'. 
@@ -83,7 +86,7 @@ This operation can also be done with variables. However, using the self argument
 
 Those properties works the same as the events and classic properties, except that those properties refer to the graphics elements (sprites, lines, ellipses, rectangles, polygons, texts) and the sound currently played.
 
-Those properties have some exclusive keywords that can be used to check and edit the property of the graphics elements associated with.
+Those properties have some exclusive keywords that can be used to check and edit the property of the graphics elements associated with. It is also possible to use the `id` keyword argument with those properties.
 
 ## Sprites
 
