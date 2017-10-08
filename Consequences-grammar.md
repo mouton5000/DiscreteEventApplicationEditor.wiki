@@ -87,7 +87,7 @@ Those properties have some exclusive keywords that can be used to check and edit
 
 ## Sprites
 
-A sprite property name starts with 'gs' and is associated with a sprite drawed on the screen. Then, as for the events and the properties the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gsHero`, `gsTREE`, ...
+A sprite property name starts with 'gs' and is associated with a sprite drawn on the screen. Then, as for the events and the properties the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gsHero`, `gsTREE`, ...
 
 It is possible to add, remove and edit a sprite using the three following consequences:
 
@@ -109,7 +109,7 @@ There is no quotes surrounding those keywords.
 
 ## Lines
 
-A line property name starts with 'gl' and is associated with a line drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `glWall`, `glSeparator`, ...
+A line property name starts with 'gl' and is associated with a line drawn on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `glWall`, `glSeparator`, ...
 
 It is possible to add, remove and edit a line using the three following consequences:
 
@@ -117,7 +117,7 @@ It is possible to add, remove and edit a line using the three following conseque
 - `remove glNameOfTheLine(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
 - `edit glNameOfTheLine(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm | A1', A2', ..., An', B1' = C1', B2' = C2', ..., Bp' = Cp')`
 
-The exclusive keywords of the sprite properties are:
+The exclusive keywords of the line properties are:
 
 - `x1` for the abscissa of the first point.
 - `y1` for the ordinate of the first point.
@@ -131,22 +131,87 @@ There is no quotes surrounding those keywords.
 
 ## Ovals
 
-An oval property name starts with 'go' and is associated with an oval drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `goSun`, `goHead`, ...
+An oval property name starts with 'go' and is associated with an oval drawn on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `goSun`, `goHead`, ...
 
-It is possible to add, remove and edit a line using the three following consequences:
+It is possible to add, remove and edit an oval using the three following consequences:
 
-- `add glNameOfTheLine(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
-- `remove glNameOfTheLine(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
-- `edit glNameOfTheLine(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm | A1', A2', ..., An', B1' = C1', B2' = C2', ..., Bp' = Cp')`
+- `add goNameOfTheOval(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `remove goNameOfTheOval(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `edit goNameOfTheOval(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm | A1', A2', ..., An', B1' = C1', B2' = C2', ..., Bp' = Cp')`
 
-The exclusive keywords of the sprite properties are:
+The exclusive keywords of the oval properties are:
 
 - `x` for the abscissa of the center.
 - `y` for the ordinate of the center.
 - `w` for the width of the oval.
 - `h` for the height of the oval.
 - `z` for the z-index.
-- `width` for the width of the line.
-- `color` for the color of the line. 
+- `width` for the width of the oval.
+- `color` for the color of the oval. 
+
+There is no quotes surrounding those keywords.
+
+
+## Rectangles
+
+A rectangle property name starts with 'gr' and is associated with a rectangle drawn on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `grHouse`, `grBox`, ...
+
+It is possible to add, remove and edit a rectangle using the three following consequences:
+
+- `add grNameOfTheRectangle(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `remove grNameOfTheRectangle(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `edit grNameOfTheRectangle(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm | A1', A2', ..., An', B1' = C1', B2' = C2', ..., Bp' = Cp')`
+
+The exclusive keywords of the rectangle properties are:
+
+- `x` for the abscissa of the upperleft corner.
+- `y` for the ordinate of the upperleft corner.
+- `w` for the width of the rectangle.
+- `h` for the height of the rectangle.
+- `z` for the z-index.
+- `width` for the width of the rectangle.
+- `color` for the color of the rectangle. 
+
+There is no quotes surrounding those keywords.
+
+## Polygons
+
+A polygon property name starts with 'gp' and is associated with a polygon drawn on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gpTemple`, `gpRock`, ...
+
+It is possible to add, remove and edit a polygon using the three following consequences:
+
+- `add gpNameOfThePolygon(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `remove gpNameOfThePolygon(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `edit gpNameOfThePolygon(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm | A1', A2', ..., An', B1' = C1', B2' = C2', ..., Bp' = Cp')`
+
+The exclusive keywords of the polygon properties are:
+
+- `xi`, where i is an integer, for the abscissa of the i-th point of the polygon.
+- `yi`, where i is an integer, for the ordinate of the i-th point of the polygon.
+- `z` for the z-index.
+- `width` for the width of the polygon.
+- `color` for the color of the polygon. 
+
+There is no quotes surrounding those keywords.
+
+## Texts
+
+A text property name starts with 'gt' and is associated with a text drawn on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gtScore`, `gtName`, ...
+
+It is possible to add, remove and edit a text using the three following consequences:
+
+- `add gtNameOfTheText(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `remove gtNameOfTheText(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `edit gtNameOfTheText(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm | A1', A2', ..., An', B1' = C1', B2' = C2', ..., Bp' = Cp')`
+
+The exclusive keywords of the text properties are:
+
+- `text` for the text that is currently displayed on the screen
+- `x` for the abscissa of the text.
+- `y` for the ordinate of the text.
+- `z` for the z-index.
+- `color` for the color of the text. 
+- `fontName` for the name of the font of the text.
+- `fontSize` for the size of the font of the text. 
 
 There is no quotes surrounding those keywords.
