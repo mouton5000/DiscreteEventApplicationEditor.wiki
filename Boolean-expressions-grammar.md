@@ -207,16 +207,16 @@ If the input evaluation is empty and if the database contains the properties pAg
 - `pAge('Age' = 20)` is true and returns twice the empty input evaluation.
 - `pAge('Age' = X)` is true and returns twice the same evaluation (X = 20) and (X = 20).
 
-## Graphics and sound properties
+## Graphics properties
 
-Those properties works the same as the events and classic properties, except that those properties refer to the graphics elements and the sound currently existing : sprites, lines, ellipses, rectangles, polygons and texts.
+Those properties works the same as the events and classic properties, except that those properties refer to the graphics elements : sprites, lines, ellipses, rectangles, polygons and texts.
 
 Those properties have some exclusive keywords that can be used to check the property of the graphics elements associated with.
 
 
 ### Sprites
 
-A sprite property name starts with 'gs' and is associated with a sprite drawed on the screen. Then, as for the events and the properties the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gsHero`, `gsTREE`, ... And, finally, a list of arguments and keyword arguments.
+A sprite property name starts with 'gs' and is associated with a sprite drawn on the screen. Then, as for the events and the properties the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gsHero`, `gsTREE`, ... Finally, it contains also a list of arguments and keyword arguments.
 
 The exclusive keywords of the sprite properties are:
 - `filename` for the name of the file of the sprite.
@@ -233,7 +233,7 @@ For example,
 
 ### Lines
 
-A line property name starts with 'gl' and is associated with a line drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `glWall`, `glSeparator`, ... And, finally, a list of arguments and keyword arguments.
+A line property name starts with 'gl' and is associated with a line drawn on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `glWall`, `glSeparator`, ... Finally, it contains also a list of arguments and keyword arguments.
 
 The exclusive keywords of the line properties are:
 - `x1` for the abscissa of the first point.
@@ -247,7 +247,7 @@ There is no quotes surrounding those keywords.
 
 ### Oval
 
-An oval property name starts with 'go' and is associated with an oval or a circle drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `goSun`, `goHead`, ... And, finally, a list of arguments and keyword arguments.
+An oval property name starts with 'go' and is associated with an oval or a circle drawn on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `goSun`, `goHead`, ... Finally, it contains also a list of arguments and keyword arguments.
 
 The exclusive keywords of the oval properties are:
 - `x` for the abscissa of the center.
@@ -261,7 +261,7 @@ There is no quotes surrounding those keywords.
 
 ### Rectangles
 
-A rectangle property name starts with 'gr' and is associated with a rectangle drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `grHouse`, `grBox`, ... And, finally, a list of arguments and keyword arguments.
+A rectangle property name starts with 'gr' and is associated with a rectangle drawn on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `grHouse`, `grBox`, ... Finally, it contains also a list of arguments and keyword arguments.
 
 The exclusive keywords of the rectangle properties are:
 - `x` for the abscissa of the upperleft corner.
@@ -276,7 +276,7 @@ There is no quotes surrounding those keywords.
 
 ### Polygons
 
-A polygon property name starts with 'gp' and is associated with a polygon drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gpTemple`, `gpRock`, ... And, finally, a list of arguments and keyword arguments.
+A polygon property name starts with 'gp' and is associated with a polygon drawn on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gpTemple`, `gpRock`, ... Finally, it contains also a list of arguments and keyword arguments.
 
 The exclusive keywords of the polygon properties are:
 - `xi`, where i is an integer, for the abscissa of the i-th point of the polygon.
@@ -284,23 +284,24 @@ The exclusive keywords of the polygon properties are:
 - `z` for the z-index of the polygon.
 - `width` for the width of the polygon.
 - `color` for the color of the polygon.
+
 There is no quotes surrounding those keywords.
 
 
 ### Texts
 
-A text property name starts with 'gt' and is associated with a text drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gtScore`, `gtName`, ... And, finally, a list of arguments and keyword arguments.
+A text property name starts with 'gt' and is associated with a text drawn on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gtScore`, `gtName`, ... Finally, it contains also a list of arguments and keyword arguments.
 
 The exclusive keywords of the text properties are:
 - `text` for the text that is currently displayed on the screen.
 - `x` for the abscissa of the text.
 - `y` for the ordinate of the text.
-- `z` for the z-index of the polygon.
-- `color` for the color of the polygon.
+- `z` for the z-index of the text.
+- `color` for the color of the text.
 - `fontName` for the name of the font of the text.
 - `fontSize` for the size of the font of the text.
-There is no quotes surrounding those keywords.
 
+There is no quotes surrounding those keywords.
 
 ## The `is` operator : manually evaluate a variable
 
