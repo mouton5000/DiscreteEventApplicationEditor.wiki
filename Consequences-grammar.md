@@ -87,7 +87,7 @@ Those properties have some exclusive keywords that can be used to check and edit
 
 ## Sprites
 
-A sprite property name starts with 'gs' and is associated with a sprite drawed on the screen. Then, as for the events and the properties the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example gsHero, gsTREE, ... And, finally, a list of arguments and keyword arguments.
+A sprite property name starts with 'gs' and is associated with a sprite drawed on the screen. Then, as for the events and the properties the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `gsHero`, `gsTREE`, ...
 
 It is possible to add, remove and edit a sprite using the three following consequences:
 
@@ -97,9 +97,56 @@ It is possible to add, remove and edit a sprite using the three following conseq
 
 The exclusive keywords of the sprite properties are:
 
-    `filename` for the name of the file of the sprite.
-    `x` for the abscissa.
-    `y` for the ordinate.
-    `z` for the z-index.
-    `rotate` for the rotation angle of the sprite.
-    `scale` for the scaling parameter of the sprite. There is no quotes surrounding those keywords.
+- `filename` for the name of the file of the sprite.
+- `x` for the abscissa.
+- `y` for the ordinate.
+- `z` for the z-index.
+- `rotate` for the rotation angle of the sprite.
+- `scale` for the scaling parameter of the sprite. 
+
+There is no quotes surrounding those keywords.
+
+
+## Lines
+
+A line property name starts with 'gl' and is associated with a line drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `glWall`, `glSeparator`, ...
+
+It is possible to add, remove and edit a line using the three following consequences:
+
+- `add glNameOfTheLine(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `remove glNameOfTheLine(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `edit glNameOfTheLine(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm | A1', A2', ..., An', B1' = C1', B2' = C2', ..., Bp' = Cp')`
+
+The exclusive keywords of the sprite properties are:
+
+- `x1` for the abscissa of the first point.
+- `y1` for the ordinate of the first point.
+- `x2` for the abscissa of the second point.
+- `y2` for the ordinate of the second point.
+- `z` for the z-index.
+- `width` for the width of the line.
+- `color` for the color of the line. 
+
+There is no quotes surrounding those keywords.
+
+## Ovals
+
+An oval property name starts with 'go' and is associated with an oval drawed on the screen. Then the name contains one capital letter, and then any number (including 0) of alpha numerical character. For example `goSun`, `goHead`, ...
+
+It is possible to add, remove and edit a line using the three following consequences:
+
+- `add glNameOfTheLine(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `remove glNameOfTheLine(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm)`
+- `edit glNameOfTheLine(A1, A2, ..., An, B1 = C1, B2 = C2, ..., Bm = Cm | A1', A2', ..., An', B1' = C1', B2' = C2', ..., Bp' = Cp')`
+
+The exclusive keywords of the sprite properties are:
+
+- `x` for the abscissa of the center.
+- `y` for the ordinate of the center.
+- `w` for the width of the oval.
+- `h` for the height of the oval.
+- `z` for the z-index.
+- `width` for the width of the line.
+- `color` for the color of the line. 
+
+There is no quotes surrounding those keywords.
