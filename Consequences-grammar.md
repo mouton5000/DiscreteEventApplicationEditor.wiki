@@ -81,7 +81,7 @@ This operation can also be done with variables. However, using the self argument
 
 # Graphics and sound properties
 
-Those properties works the same as the events and classic properties, except that those properties refer to the graphics elements and the sound currently existing : sprites, lines, ellipses, rectangles, polygons, texts and sounds.
+Those properties works the same as the events and classic properties, except that those properties refer to the graphics elements (sprites, lines, ellipses, rectangles, polygons, texts) and the sound currently played.
 
 Those properties have some exclusive keywords that can be used to check and edit the property of the graphics elements associated with.
 
@@ -215,3 +215,15 @@ The exclusive keywords of the text properties are:
 - `fontSize` for the size of the font of the text. 
 
 There is no quotes surrounding those keywords.
+
+## Sound
+
+It is possible to play a sound or a music with the following consequence:
+- `add sound(A)`, where A is an arithmetic expression corresponding to the name of the file of the sound. 
+
+# Edit a global property
+
+Three global properties can be edited during the execution : the current fps, the width and the height of the screen. 
+- edit globals(fps, A), where A is an arithmetic expression, edit the current number of fps to the value of A.
+- edit globals(screenWidth, A), where A is an arithmetic expression, edit the current width of the window to the value of A.
+- edit globals(screenHeight, A), where A is an arithmetic expression, edit tthe current width of the height to the value of A.
